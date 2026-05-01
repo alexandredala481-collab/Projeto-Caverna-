@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="theme-color" content="#000000">
+    <title>PROJETO CAVERNA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #000;
+            color: #fff;
+            min-height: 100vh;
+            min-height: -webkit-fill-available;
+            overflow-x: hidden;
+        }
+
+        @keyframes pulse-glow {
+            0%,
+            100% {
+                filter: drop-shadow(0 0 8px rgba(59, 130, 246, 0.6));
+            }
+            50% {
+                filter: drop-shadow(0 0 20px rgba(59, 130, 246, 1));
+            }
+        }
+        @keyframes float {
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-6px);
+            }
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes border-glitch {
+            0%,
+            100% {
+                border-color: rgba(59, 130, 246, 0.4);
+            }
+            50% {
+                border-color: rgba(147, 197, 253, 0.9);
+            }
+        }
+        .screen {
+            display: none;
+            min-height: 100vh;
+            padding: 24px 16px 100px;
+            background-image: radial-gradient(circle at 1px 1px, #1e3a8a 1px, transparent 0);
+            background-size: 40px 40px;
+            position: relative;
+        }
+        .screen.active {
+            display: block;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        /* LOGIN */
+        .login-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 90vh;
+            text-align: center;
+        }
+        .logo-container {
+            position: relative;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+        .logo-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #1e3a8a, #000);
+            border: 3px solid #3b82f6;
+            border-radius: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 30px rgba(37, 99, 235, 0.5), inset 0 0 20px rgba(37, 99, 235, 0.15);
+            animation: pulse-glow 2s ease-in-out infinite;
+            margin: 0 auto;
+        }
+        .logo-icon span {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: #fff;
+            text-shadow: 0 0 15px #3b82f6;
+            letter-spacing: -2px;
+        }
+        .login-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            letter-spacing: -1px;
+            line-height: 1;
+            margin-top: 10px;
+        }
+        .login-title em {
+            font-style: normal;
+            color: #3b82f6;
+            text-shadow: 0 0 20px rgba(59, 130, 246, 0.6);
+        }
+        .login-quote {
+            font-size: 1.1rem;
+            color: #9ca3af;
+            font-style: italic;
+            border-left: 4px solid #2563eb;
+            padding-left: 16px;
+            margin: 24px 0;
+            text-align: left;
+            background: linear-gradient(90deg, rgba(30, 58, 138, 0.1), transparent);
+            border-radius: 0 4px 4px 0;
+        }
+        .input-field {
+            width: 100%;
+            background: #111;
+            border: 2px solid #1f2937;
+            border-radius: 14px;
+            padding: 16px;
+            color: white;
+            font-size: 1rem;
+            text-align: center;
+            margin: 8px 0;
+            outline: none;
+            transition: all 0.3s;
+            letter-spacing: 1px;
+        }
+        .input-field:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 15px rgba(37, 99, 235, 0.2);
+        }
+        .btn-primary {
+            width: 100%;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: white;
+            font-weight: 800;
+            font-size: 1.1rem;
+            padding: 16px;
+            border: none;
+            border-radius: 14px;
+            margin: 12px 0;
+            cursor: pointer;
+            box-shadow: 0 0 30px rgba(37, 99, 235, 0.4);
+            transition: all 0.2s;
+            letter-spacing: 0.5px;
+        }
+        .btn-primary:active {
+            background: linear-gradient(135deg, #1d4ed8, #1e40af);
+            transform: scale(0.97);
+            box-shadow: 0 0 40px rgba(37, 99, 235, 0.7);
+        }
+        .btn-secondary {
+            width: 100%;
+            background: rgba(17, 24, 39, 0.8);
+            border: 1px solid #374151;
+            color: #d1d5db;
+            font-weight: 700;
+            padding: 14px;
+            border-radius: 12px;
+            cursor: pointer;
+            margin: 6px 0;
+            transition: all 0.2s;
+            backdrop-filter: blur(8px);
+        }
+        .btn-secondary:active {
+            background: #1f2937;
+            border-color: #4b5563;
+        }
+
+        /* NAVBAR INFERIOR */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(30, 58, 138, 0.6);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            height: 72px;
+            padding-bottom: env(safe-area-inset-bottom);
+            z-index: 100;
+        }
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #6b7280;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px 14px;
+            border-radius: 12px;
+            transition: all 0.2s;
+            position: relative;
+        }
+        .nav-item.active {
+            color: #3b82f6;
+            background: rgba(37, 99, 235, 0.1);
+        }
+        .nav-item .icon {
+            font-size: 1.5rem;
+            transition: transform 0.2s;
+        }
+        .nav-item.active .icon {
+            transform: scale(1.2);
+        }
+
+        /* DASHBOARD */
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 900;
+            letter-spacing: -1px;
+            margin-bottom: 24px;
+        }
+        .card {
+            background: rgba(17, 24, 39, 0.6);
+            border: 1px solid #1f2937;
+            border-radius: 16px;
+            padding: 18px;
+            margin-bottom: 16px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+        }
+        .card-highlight {
+            border-color: rgba(59, 130, 246, 0.3);
+            box-shadow: 0 0 20px rgba(37, 99, 235, 0.1);
+        }
+        .level-badge {
+            display: inline-block;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            margin-top: 6px;
+            letter-spacing: 1px;
+            backdrop-filter: blur(8px);
+        }
+        .level-iniciante {
+            background: rgba(31, 41, 55, 0.7);
+            color: #d1d5db;
+            border: 1px solid #4b5563;
+        }
+        .level-guerreiro {
+            background: rgba(30, 58, 95, 0.7);
+            color: #60a5fa;
+            border: 1px solid #3b82f6;
+            box-shadow: 0 0 12px rgba(59, 130, 246, 0.2);
+        }
+        .level-imparavel {
+            background: rgba(74, 63, 0, 0.6);
+            color: #facc15;
+            border: 1px solid #eab308;
+            box-shadow: 0 0 20px rgba(234, 179, 8, 0.4);
+            animation: border-glitch 2s infinite;
+        }
+
+        .progress-bar-bg {
+            height: 10px;
+            background: #1f2937;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 10px 0 6px;
+            border: 1px solid #374151;
+        }
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #2563eb, #60a5fa);
+            border-radius: 10px;
+            box-shadow: 0 0 15px #3b82f6;
+            transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .stat-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .stat-box {
+            background: rgba(17, 24, 39, 0.5);
+            border: 1px solid #1f2937;
+            border-radius: 14px;
+            padding: 16px;
+            backdrop-filter: blur(8px);
+        }
+        .stat-label {
+            font-size: 0.7rem;
+            color: #9ca3af;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+        }
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 900;
+            margin-top: 6px;
+            line-height: 1;
+        }
+        .status-select {
+            background: transparent;
+            color: white;
+            font-weight: 700;
+            font-size: 1rem;
+            border: none;
+            outline: none;
+            width: 100%;
+            padding: 6px 0;
+            letter-spacing: 0.5px;
+        }
+        .reflection-textarea {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid #1f2937;
+            border-radius: 12px;
+            padding: 14px;
+            color: white;
+            font-size: 0.9rem;
+            min-height: 110px;
+            resize: vertical;
+            outline: none;
+            margin: 10px 0;
+            transition: border 0.3s;
+        }
+        .reflection-textarea:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 10px rgba(37, 99, 235, 0.15);
+        }
+
+        .pergunta-card {
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.2), rgba(0, 0, 0, 0.8));
+            border: 1px solid rgba(59, 130, 246, 0.5);
+            border-radius: 16px;
+            padding: 20px;
+            margin: 24px 0;
+            box-shadow: 0 0 25px rgba(37, 99, 235, 0.1);
+            animation: border-glitch 4s infinite;
+        }
+        .pergunta-label {
+            font-size: 0.8rem;
+            color: #60a5fa;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        .pergunta-texto {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin: 12px 0;
+            line-height: 1.3;
+            color: #f0f0f0;
+        }
+        .resposta-input {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid #374151;
+            border-radius: 10px;
+            padding: 12px;
+            color: white;
+            font-size: 0.9rem;
+            outline: none;
+            margin-top: 8px;
+        }
+        .resposta-input:focus {
+            border-color: #60a5fa;
+            box-shadow: 0 0 8px rgba(96, 165, 250, 0.2);
+        }
+
+        /* BIBLIOTECA */
+        .library-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .library-icon {
+            font-size: 2.5rem;
+            animation: float 3s ease-in-out infinite;
+        }
+        .book-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: rgba(17, 24, 39, 0.5);
+            border: 1px solid #1f2937;
+            border-radius: 14px;
+            padding: 14px;
+            margin-bottom: 10px;
+            backdrop-filter: blur(8px);
+            transition: all 0.2s;
+        }
+        .book-item:active {
+            background: rgba(30, 41, 59, 0.6);
+            border-color: #3b82f6;
+        }
+        .book-emoji {
+            font-size: 2rem;
+            width: 45px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+        .book-info {
+            flex: 1;
+        }
+        .book-title {
+            font-weight: 700;
+            font-size: 1rem;
+            color: #f3f4f6;
+        }
+        .book-author {
+            font-size: 0.75rem;
+            color: #6b7280;
+            margin-top: 2px;
+        }
+        .book-category {
+            font-size: 0.65rem;
+            color: #3b82f6;
+            background: rgba(37, 99, 235, 0.2);
+            padding: 3px 10px;
+            border-radius: 12px;
+            display: inline-block;
+            margin-top: 6px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        .book-read-btn {
+            background: rgba(37, 99, 235, 0.15);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            color: #60a5fa;
+            font-weight: 700;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+            transition: all 0.2s;
+        }
+        .book-read-btn:active {
+            background: rgba(37, 99, 235, 0.3);
+            color: white;
+        }
+        .upload-zone {
+            border: 2px dashed #1f2937;
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            margin-bottom: 20px;
+            background: rgba(17, 24, 39, 0.3);
+            transition: border-color 0.3s;
+        }
+        .upload-zone:active {
+            border-color: #3b82f6;
+        }
+        .section-subtitle {
+            font-size: 0.85rem;
+            color: #6b7280;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin: 16px 0 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* COMUNIDADE */
+        .tribo-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            min-height: 70vh;
+        }
+        .tribo-btn {
+            background: linear-gradient(135deg, #1d4ed8, #1e3a8a);
+            color: white;
+            font-weight: 800;
+            font-size: 1.2rem;
+            padding: 18px 44px;
+            border-radius: 14px;
+            text-decoration: none;
+            box-shadow: 0 0 30px rgba(37, 99, 235, 0.5);
+            display: inline-block;
+            margin-top: 24px;
+            letter-spacing: 1px;
+            transition: all 0.2s;
+        }
+        .tribo-btn:active {
+            transform: scale(0.96);
+            box-shadow: 0 0 45px rgba(37, 99, 235, 0.8);
+        }
+        .tribo-emoji {
+            font-size: 5rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+        .text-center {
+            text-align: center;
+        }
+        .mt-4 {
+            margin-top: 16px;
+        }
+        .mb-4 {
+            margin-bottom: 16px;
+        }
+        .text-xs {
+            font-size: 0.75rem;
+        }
+        .text-gray {
+            color: #6b7280;
+        }
+        .text-red {
+            color: #ef4444;
+        }
+        .text-green {
+            color: #22c55e;
+        }
+        .text-blue {
+            color: #3b82f6;
+        }
+        .font-black {
+            font-weight: 900;
+        }
+        .glow-text {
+            text-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TELA LOGIN -->
+    <div id="loginScreen" class="screen active">
+        <div class="login-container">
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <span>PC</span>
+                </div>
+            </div>
+            <h1 class="login-title">PROJETO <em>CAVERNA</em></h1>
+            <p class="login-quote">"Ou você domina a si mesmo, ou será dominado."</p>
+            <input type="text" id="nomeInput" class="input-field" placeholder="Seu nome de guerreiro">
+            <button class="btn-primary" onclick="entrar()">ENTRAR NO MODO CAVERNA</button>
+            <p class="text-xs text-gray mt-4">Sem senhas. Sem distrações. Apenas evolução.</p>
+        </div>
+    </div>
+
+    <!-- TELA DASHBOARD -->
+    <div id="dashboardScreen" class="screen">
+        <div id="dashboardContent"></div>
+    </div>
+
+    <!-- TELA BIBLIOTECA -->
+    <div id="bibliotecaScreen" class="screen">
+        <div class="library-header">
+            <span class="library-icon">📚</span>
+            <h2 class="section-title" style="margin-bottom:0;">BIBLIOTECA</h2>
+        </div>
+        <div class="upload-zone">
+            <span style="font-size:2rem;">📖</span>
+            <p class="text-blue font-black" style="margin-top:8px;">+ ADICIONAR MANUSCRITO (PDF)</p>
+            <p class="text-xs text-gray mt-4">Arraste ou toque para fazer upload</p>
+        </div>
+        <div class="section-subtitle">
+            <span>🔥</span> ESSENCIAIS DA CAVERNA
+        </div>
+        <div id="booksListEssenciais"></div>
+        <div class="section-subtitle">
+            <span>🧠</span> PSICOLOGIA & MENTE
+        </div>
+        <div id="booksListPsicologia"></div>
+        <div class="section-subtitle">
+            <span>⚡</span> PRODUTIVIDADE & FOCO
+        </div>
+        <div id="booksListProdutividade"></div>
+    </div>
+
+    <!-- TELA COMUNIDADE -->
+    <div id="comunidadeScreen" class="screen">
+        <div class="tribo-container">
+            <span class="tribo-emoji">🔥</span>
+            <h2 class="section-title">FORJADOS NO FOGO</h2>
+            <p class="text-gray" style="max-width:260px; line-height:1.5;">Este não é um lugar para fracos. Entre apenas se estiver disposto a mudar.</p>
+            <a href="https://chat.whatsapp.com/SEU_LINK_AQUI" target="_blank" class="tribo-btn">ENTRAR NA TRIBO</a>
+            <p class="text-xs text-gray mt-4">WhatsApp Externo</p>
+        </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="bottom-nav">
+        <button class="nav-item active" data-screen="dashboardScreen" onclick="navegar('dashboardScreen', this)">
+            <span class="icon">⛰️</span> Caverna
+        </button>
+        <button class="nav-item" data-screen="bibliotecaScreen" onclick="navegar('bibliotecaScreen', this)">
+            <span class="icon">📚</span> Biblioteca
+        </button>
+        <button class="nav-item" data-screen="comunidadeScreen" onclick="navegar('comunidadeScreen', this)">
+            <span class="icon">⚔️</span> Tribo
+        </button>
+    </nav>
+
+    <script>
+        // ==================== ESTADO DO USUÁRIO ====================
+        let perfil = {
+            nome: '',
+            nivel: 1,
+            diasDisciplina: 0,
+            dataInicio: null,
+            balancoPositivo: 0,
+            balancoNegativo: 0,
+            status: 'FOCADO',
+            reflexaoDiaria: '',
+            reflexoes: []
+        };
+
+        function carregarPerfil() {
+            const saved = localStorage.getItem('caverna_perfil');
+            if (saved) {
+                perfil = JSON.parse(saved);
+                if (perfil.dataInicio) {
+                    const diff = Math.floor((new Date() - new Date(perfil.dataInicio)) / (1000 * 60 * 60 * 24));
+                    perfil.diasDisciplina = Math.max(perfil.diasDisciplina, diff);
+                }
+            }
+        }
+
+        function salvarPerfil() {
+            localStorage.setItem('caverna_perfil', JSON.stringify(perfil));
+        }
+
+        // ==================== NAVEGAÇÃO ====================
+        function entrar() {
+            const nome = document.getElementById('nomeInput').value.trim();
+            if (!nome) {
+                alert('Digite seu nome para entrar na Caverna.');
+                return;
+            }
+            perfil.nome = nome;
+            if (!perfil.dataInicio) perfil.dataInicio = new Date().toISOString();
+            salvarPerfil();
+            navegar('dashboardScreen');
+            renderizarDashboard();
+        }
+
+        function navegar(screenId, navBtn) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+            document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+            if (navBtn) navBtn.classList.add('active');
+            else {
+                const btn = document.querySelector(`.nav-item[data-screen="${screenId}"]`);
+                if (btn) btn.classList.add('active');
+            }
+            if (screenId === 'dashboardScreen') renderizarDashboard();
+            if (screenId === 'bibliotecaScreen') renderizarBiblioteca();
+        }
+
+        // ==================== NÍVEL & PROGRESSO ====================
+        function getNivelInfo(dias) {
+            if (dias < 5) return { nome: 'INICIANTE', classe: 'level-iniciante', progresso: Math.min(dias * 20, 100) };
+            if (dias < 15) return { nome: 'GUERREIRO', classe: 'level-guerreiro', progresso: Math.min((dias - 5) * 10, 100) };
+            return { nome: 'IMPARÁVEL', classe: 'level-imparavel', progresso: 100 };
+        }
+
+        // ==================== DASHBOARD ====================
+        function renderizarDashboard() {
+            const info = getNivelInfo(perfil.diasDisciplina);
+            const idx = Math.floor(Math.random() * perguntas.length);
+            const perguntaDoDia = perguntas[idx];
+
+            document.getElementById('dashboardContent').innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px;">
+              <div>
+                <h2 class="section-title glow-text" style="margin-bottom:4px;">${perfil.nome}</h2>
+                <span class="level-badge ${info.classe}">${info.nome}</span>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:2.8rem; font-weight:900; color:#3b82f6; text-shadow:0 0 20px rgba(59,130,246,0.6);">${perfil.diasDisciplina}</div>
+                <div class="text-xs text-gray">DIAS EM DISCIPLINA</div>
+              </div>
+            </div>
+
+            <div style="margin:18px 0 6px;">
+              <div class="progress-bar-bg">
+                <div class="progress-bar-fill" style="width:${info.progresso}%;"></div>
+              </div>
+              <div class="text-xs text-gray" style="text-align:right;">Próximo nível: ${info.progresso >= 100 ? 'Máximo' : (5 - (perfil.diasDisciplina % 5)) + ' dias restantes'}</div>
+            </div>
+
+            <div class="stat-grid" style="margin-top:18px;">
+              <div class="stat-box">
+                <div class="stat-label">⚖️ Balanço</div>
+                <div style="display:flex; align-items:flex-end; gap:6px;">
+                  <span class="stat-value text-green">${perfil.balancoPositivo}</span>
+                  <span style="color:#4b5563; font-size:1.2rem;">/</span>
+                  <span style="font-size:1.5rem; font-weight:900; color:#ef4444;">${perfil.balancoNegativo}</span>
+                </div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">📍 Status</div>
+                <select class="status-select" onchange="mudarStatus(this.value)" style="font-size:1.5rem; margin-top:4px;">
+                  <option value="FOCADO" ${perfil.status==='FOCADO'?'selected':''}>🔥 FOCADO</option>
+                  <option value="FRACO" ${perfil.status==='FRACO'?'selected':''}>💧 FRACO</option>
+                  <option value="RECUPERACAO" ${perfil.status==='RECUPERACAO'?'selected':''}>🔄 RECUPERAÇÃO</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="pergunta-card">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span style="font-size:1.8rem;">⚡</span>
+                <span class="pergunta-label">Choque de Realidade</span>
+              </div>
+              <p class="pergunta-texto">"${perguntaDoDia}"</p>
+              <input type="text" id="respostaPergunta" class="resposta-input" placeholder="Escreva sua verdade aqui...">
+              <button class="btn-secondary" style="margin-top:12px;" onclick="responderPergunta(\`${perguntaDoDia}\`)">CONFRONTAR A REALIDADE</button>
+            </div>
+
+            <div class="card card-highlight">
+              <label class="pergunta-label" style="margin-bottom:8px; display:block;">📝 Reflexão da Caverna</label>
+              <textarea id="reflexaoTextarea" class="reflection-textarea" placeholder="O que você venceu hoje? O que te tentou?">${perfil.reflexaoDiaria || ''}</textarea>
+              <button class="btn-secondary" onclick="salvarReflexao()">REGISTRAR NO DIÁRIO</button>
+            </div>
+
+            <div style="display:flex; gap:8px; margin-top:12px;">
+              <button class="btn-secondary" onclick="registrarDia('positivo')" style="flex:1;">✅ DIA PRODUTIVO</button>
+              <button class="btn-secondary" onclick="registrarDia('negativo')" style="flex:1;">❌ RECAÍDA</button>
+            </div>
+            <button class="btn-secondary" style="width:100%; margin-top:8px; color:#ef4444;" onclick="resetar()">⚠️ RESETAR PROGRESSO</button>
+          `;
+        }
+
+        function mudarStatus(novo) { perfil.status = novo;
+            salvarPerfil(); }
+
+        function salvarReflexao() {
+            perfil.reflexaoDiaria = document.getElementById('reflexaoTextarea').value;
+            salvarPerfil();
+            alert('Reflexão registrada na Caverna.');
+        }
+
+        function responderPergunta(pergunta) {
+            const resposta = document.getElementById('respostaPergunta').value.trim();
+            if (!resposta) { alert('A Caverna exige honestidade. Responda a pergunta.'); return; }
+            perfil.reflexoes.push({ pergunta, resposta, data: new Date().toISOString() });
+            salvarPerfil();
+            alert('Registrado. Continue forte.');
+            document.getElementById('respostaPergunta').value = '';
+        }
+
+        function registrarDia(tipo) {
+            if (tipo === 'positivo') { perfil.balancoPositivo++;
+                perfil.diasDisciplina++; } else { perfil.balancoNegativo++;
+                perfil.diasDisciplina = Math.max(0, perfil.diasDisciplina - 1); }
+            salvarPerfil();
+            renderizarDashboard();
+        }
+
+        function resetar() {
+            if (confirm('Resetar TODO o progresso?')) { localStorage.removeItem('caverna_perfil');
+                location.reload(); }
+        }
+
+        // ==================== BIBLIOTECA TURBINADA ====================
+        const livros = [
+            { nome: 'O Poder do Hábito', autor: 'Charles Duhigg', categoria: 'Psicologia', emoji: '🧠' },
+            { nome: 'Hábitos Atômicos', autor: 'James Clear', categoria: 'Produtividade', emoji: '⚛️' },
+            { nome: 'Disciplina é Liberdade', autor: 'Jocko Willink', categoria: 'Disciplina', emoji: '⚔️' },
+            { nome: 'Essencialismo', autor: 'Greg McKeown', categoria: 'Produtividade', emoji: '🎯' },
+            { nome: 'A Coragem de Não Agradar', autor: 'Ichiro Kishimi', categoria: 'Psicologia', emoji: '💪' },
+            { nome: 'Trabalho Focado', autor: 'Cal Newport', categoria: 'Produtividade', emoji: '🔍' },
+            { nome: 'O Ego é o Inimigo', autor: 'Ryan Holiday', categoria: 'Psicologia', emoji: '🎭' },
+            { nome: '12 Regras para a Vida', autor: 'Jordan Peterson', categoria: 'Disciplina', emoji: '📜' },
+            { nome: 'Minimalismo Digital', autor: 'Cal Newport', categoria: 'Produtividade', emoji: '📵' },
+            { nome: 'A Mágica da Arrumação', autor: 'Marie Kondo', categoria: 'Disciplina', emoji: '✨' },
+            { nome: 'Mindset', autor: 'Carol Dweck', categoria: 'Psicologia', emoji: '🧩' },
+            { nome: 'Força de Vontade', autor: 'Roy Baumeister', categoria: 'Psicologia', emoji: '🔥' },
+        ];
+
+        function renderizarLivrosPorCategoria(categoria) {
+            return livros.filter(l => l.categoria === categoria).map(l => `
+            <div class="book-item">
+              <span class="book-emoji">${l.emoji}</span>
+              <div class="book-info">
+                <div class="book-title">${l.nome}</div>
+                <div class="book-author">${l.autor}</div>
+                <span class="book-category">${l.categoria}</span>
+              </div>
+              <button class="book-read-btn" onclick="alert('Em breve: leitor integrado 📖')">LER</button>
+            </div>
+          `).join('');
+        }
+
+        function renderizarBiblioteca() {
+            document.getElementById('booksListEssenciais').innerHTML = renderizarLivrosPorCategoria('Disciplina');
+            document.getElementById('booksListPsicologia').innerHTML = renderizarLivrosPorCategoria('Psicologia');
+            document.getElementById('booksListProdutividade').innerHTML = renderizarLivrosPorCategoria('Produtividade');
+        }
+
+        // ==================== PERGUNTAS ====================
+        const perguntas = [
+            "Quem você está se tornando com seus hábitos atuais?",
+            "Você está no controle ou sendo controlado?",
+            "Se continuar assim, onde estará em 1 ano?",
+            "O que o seu 'eu' de 10 anos atrás diria sobre você hoje?",
+            "Qual desconforto você evitou hoje que poderia ter te fortalecido?",
+            "Você está fugindo de qual verdade sobre si mesmo?",
+            "Se ninguém soubesse, você ainda faria o que faz?",
+        ];
+
+        // ==================== INICIALIZAÇÃO ====================
+        carregarPerfil();
+        if (perfil.nome) {
+            document.getElementById('loginScreen').classList.remove('active');
+            document.getElementById('dashboardScreen').classList.add('active');
+            renderizarDashboard();
+        }
+        renderizarBiblioteca();
+    </script>
+</body>
+</html>
